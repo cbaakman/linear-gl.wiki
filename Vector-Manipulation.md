@@ -7,6 +7,8 @@ In order to use them, you need to include the header "vec.h".
 ```
 #include "linear-gl/vec.h"
 
+using namespace LinearGL;
+
 vec3 v3(0.0f, 0.1f, 1.0f);
 vec4 v4(v3, 1.0f);
 ```
