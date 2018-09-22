@@ -1,5 +1,3 @@
-# Linear GL
-
 The purpose of the Linear GL library is to facilitate working with OpenGL in C++. Though OpenGL's shader language does implement vectors, matrices etc. These are not available to the programmer outside shader implementation. So I made this library to fill in the missing piece.
 
 ## Attention! 
