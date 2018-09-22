@@ -31,6 +31,9 @@ v4[3] = 2.0f;
 v2 = v3.xyz();
 ```
 
+As you can see, you can manipulate vec2, vec3 and vec4 as if they were GLfloat arrays of length 2, 3 or 4 respectively.
+You can also modify their fields: x,y (or u,v); x,y,z and x,y,z,w.
+
 ## Addition and Subtraction
 
 Vectors of the same type can be added and subtracted:
@@ -75,17 +78,63 @@ That's why in some cases, it's more favourable to calculate the squared length (
 
 ```
 if (Length2(v) > Length2(w))
-  cout << "v is larger than w\n"; 
+  cout << v << " is larger than " << w << endl; 
 ```
 
-If you divide a vector by it's own length, you get the unit vector of length 1.0. There's also a function for that:
+If you divide a vector by it's own length, you get the unit vector of length 1.0 and same direction. There's also a function for that:
 ```
 vec3 v = Unit(w);  // will have length 1.0f
 ```
 
-You can also use length to determine the distance between two points in space:
+You can also use Length to determine the distance between two points in space:
 ```
-vec3 v(0.0f, 2.0f, 1.0f), w(1.0f, 0.0f, -1.0f);
+vec3 p1(0.0f, 2.0f, 1.0f), p2(1.0f, 0.0f, -1.0f);
 
-GLfloat distance = Length(v - w);  // result will be 3.0f
+GLfloat distance = Length(p1 - p2);  // result will be 3.0f
 ```
+
+## Dot Product
+
+Calculate the dot product between two vectors of the same type:
+```
+vec3 v(1.0f, 0.0f, 2.0f), w(-1.0f, 1.0f, 0.0f);
+
+GLfloat d = Dot(v, w);  // result will be -1.0f, 0.0f, 0.0f
+```
+
+## Cross Product
+
+You can calculate the cross product between two vec3 vectors or two vec4 vectors:
+```
+vec3 v(1.0f, 0.0f, 0.0f), w(0.0f, 1.0f, 0.0f);
+
+vec3 c = Cross(v, w);  // result will be parallel to the z-axis
+```
+
+
+## Angle between two Vectors
+
+For this, use the angle function:
+```
+vec3 v(1.0f, 0.0f, 0.0f), w(0.0f, 1.0f, 0.0f);
+
+GLfloat angle = Angle(v, w);  // result will be half PI
+```
+
+Angle results are given in radians, so you can easily use their results in sin and cos functions.
+To convert to degrees however, multiply by 180 and divide by PI:
+```
+GLfloat radians = Angle(v, w);
+
+Glfloat degrees = 180 * radians / PI; 
+```
+
+## Projecting one Vector onto another
+
+This can be done using the Project function:
+```
+vec3 v(1.0f, 1.0f, 0.0f), w(10.0f, 0.0f, 0.0f);
+
+vec3 projection = Project(v, w);
+```
+The resulting vector will be parallel to the vector that it was projected on, but it's length will be so that it's a projection.
