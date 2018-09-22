@@ -48,7 +48,7 @@ vec3 triangle[] = {
 plane3 plane(triangle);
 vec3 p = {0.0f, 1.0f, 0.0f};
 
-vec3 r = Projection(p, plane);
+vec3 r = Projection(p, plane);  // result will be: 0.0f, 0.0f, 0.0f
 ```
 
 And to check whether 'r' is actually inside the triangle:
