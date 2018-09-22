@@ -1,0 +1,58 @@
+Planes and triangles can be useful for calculating in collision detection systems. Planes are also used for clipping in OpenGL.
+
+## Initializing planes
+
+In Linear GL, a plane in 3D space is represented by an unit vector n, holding the direction of the plane's normal and a scalar d, describing how far away the plane is from the origin:
+
+```
+#include "linear-gl/plane.h"
+
+using namespace LinearGL;
+
+// This creates a plane through 0.0f, 1.0f, 0.0f pointing up along the y-axis.
+plane3 plane;
+plane.n = {0.0f, 1.0f, 0.0f};
+plane.d = -1.0f;
+
+```
+
+You can also make LinearGL calculate a plane from a triangle. That is, three vectors describing the points:
+```
+vec3 triangle[] = {
+  {-1.0f, 0.0f, 0.0f},
+  {0.0f, 0.0f, 1.0f},
+  {1.0f, 0.0f, 0.0f}
+};
+
+plane3 plane(triangle);
+```
+
+## Plane distance
+To calculate the distance between a point 'p' and a plane:
+```
+plane3 plane = ...
+vec3 p = ...
+
+GLfloat distance = Distance(p, plane);
+```
+
+## Plane projection
+To calculate the projection 'r' of point 'p' onto a plane (derived from a triangle):
+```
+vec3 triangle[] = {
+  {-1.0f, 0.0f, 0.0f},
+  {0.0f, 0.0f, 1.0f},
+  {1.0f, 0.0f, 0.0f}
+};
+
+plane3 plane(triangle);
+vec3 p = {0.0f, 1.0f, 0.0f};
+
+vec3 r = Projection(p, plane);
+```
+
+And to check whether 'r' is actually inside the triangle:
+```
+if (PointInsideTriangle(triangle, r))
+  cout << r << " is inside the triangle" << endl;
+```
