@@ -11,6 +11,6 @@ The goal of this Wiki is NOT to explain linear algebra or 3D space. Good explana
 ## Contents
 
 1. [Vector Manipulation](https://github.com/cbaakman/linear-gl/wiki/Vector-Manipulation)
-2. Transforming Vectors using Matrices
+2. [Transforming Vectors using Matrices](https://github.com/cbaakman/linear-gl/wiki/Transforming-Vectors-using-Matrices)
 3. Quaternions and Slerp
 4. Triangles and Planes
