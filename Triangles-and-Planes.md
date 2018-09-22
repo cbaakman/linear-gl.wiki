@@ -56,3 +56,23 @@ And to check whether 'r' is actually inside the triangle:
 if (PointInsideTriangle(triangle, r))
   cout << r << " is inside the triangle" << endl;
 ```
+
+## Reflection Matrix
+
+To reflect a series of points in a plane, you can create a matrix:
+```
+#include "matrix.h"
+
+vec3 triangle[] = {
+  {-1.0f, 0.0f, 0.0f},
+  {0.0f, 0.0f, 1.0f},
+  {1.0f, 0.0f, 0.0f}
+};
+
+plane3 plane(triangle);
+vec3 p = {0.0f, 1.0f, 0.0f};
+
+matrix4 reflect = MatReflect(plane);
+
+vec3 r = reflect * p;  // result will be: 0.0f, -1.0f, 0.0f
+```
