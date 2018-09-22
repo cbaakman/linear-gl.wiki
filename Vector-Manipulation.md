@@ -58,5 +58,34 @@ You can get the vector with reverse direction by taking the negative:
 ```
 vec3 v(0.0f, 1.0f, -1.0f), w;
 
-w = -v;  // result will be 0.0f, -1.0f, 1.0f
+w = -v;  // result will be: 0.0f, -1.0f, 1.0f
+```
+
+## Length and Unit Vectors
+
+Use the Length function to get the length of a vector:
+```
+vec3 v(1.0f, 2.0f, -2.0f);
+
+GLfloat f = Length(v);  // result will be: 3.0f
+```
+
+However, this function calculates a square root value and is computationally expensive.
+That's why in some cases, it's more favourable to calculate the squared length (Length2) instead:
+
+```
+if (Length2(v) > Length2(w))
+  cout << "v is larger than w\n"; 
+```
+
+If you divide a vector by it's own length, you get the unit vector of length 1.0. There's also a function for that:
+```
+vec3 v = Unit(w);  // will have length 1.0f
+```
+
+You can also use length to determine the distance between two points in space:
+```
+vec3 v(0.0f, 2.0f, 1.0f), w(1.0f, 0.0f, -1.0f);
+
+GLfloat distance = Length(v - w);  // result will be 3.0f
 ```
