@@ -140,3 +140,12 @@ vec3 v(1.0f, 1.0f, 0.0f), w(10.0f, 0.0f, 0.0f);
 vec3 projection = Project(v, w);
 ```
 The resulting vector will be parallel to the vector that it was projected on, but it's length will be so that it's a projection.
+
+## Vector in OpenGL
+
+You can pass a vector on to a shader program as a uniform variable. Simply use the '&' operator for this:
+```
+vec3 lightDirection = {0.0f, -1.0f, 0.0f};
+
+glUniform3fv(lightDirectionLocation, 1, &lightDirection);
+```
