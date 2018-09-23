@@ -76,3 +76,12 @@ matrix4 reflect = MatReflect(plane);
 
 vec3 r = reflect * p;  // result will be: 0.0f, -1.0f, 0.0f
 ```
+
+## Planes in OpenGL
+
+To pass on a plane equation to an OpenGL shader program. Use the '&' operator:
+```
+plane3 clippingPlane = {0.0f, 1.0f, 0.0f, -0.5f};
+
+glUniform4fv(clippingPlaneLocation, 1, &clippingPlane);
+```
