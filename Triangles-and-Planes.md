@@ -2,7 +2,7 @@ Planes and triangles can be useful for calculating in collision detection system
 
 ## Initializing planes
 
-In Linear GL, a plane in 3D space is represented by an unit vector n, holding the direction of the plane's normal and a scalar d, describing how far away the plane is from the origin:
+In Linear GL, a plane in 3D space is represented by its plane equation, a, b, c, d:
 
 ```
 #include "linear-gl/plane.h"
@@ -10,10 +10,15 @@ In Linear GL, a plane in 3D space is represented by an unit vector n, holding th
 using namespace LinearGL;
 
 // This creates a plane through 0.0f, 1.0f, 0.0f pointing up along the y-axis.
-plane3 plane;
-plane.n = {0.0f, 1.0f, 0.0f};
-plane.d = -1.0f;
+plane3 plane = {0.0f, 1.0f, 0.0f, -1.0f};
 
+```
+
+If you have a normal vector, you can use this as well to initialize the plane:
+
+```
+vec3 normal = {0.0f, 1.0f, 0.0f};
+plane3 plane(normal, -0.5f);
 ```
 
 You can also make LinearGL calculate a plane from a triangle. That is, three vectors describing the points:
